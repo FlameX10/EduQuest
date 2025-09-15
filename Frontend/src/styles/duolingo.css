@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Fredoka+One:wght@400&display=swap');
+
+/* Custom CSS Variables - Duolingo Inspired */
+:root {
+  --duolingo-green: #58CC02;
+  --duolingo-blue: #1CB0F6;
+  --duolingo-orange: #FF9600;
+  --duolingo-yellow: #FFD43B;
+  --duolingo-light: #F7F7F7;
+  --gradient-primary: linear-gradient(135deg, #58CC02 0%, #1CB0F6 100%);
+  --gradient-secondary: linear-gradient(135deg, #FF9600 0%, #FFD43B 100%);
+  --gradient-accent: linear-gradient(135deg, #1CB0F6 0%, #58CC02 100%);
+  --success-color: #58CC02;
+  --error-color: #FF4B4B;
+  --warning-color: #FF9600;
+  --info-color: #1CB0F6;
+}
+
+/* Font Classes */
+.font-fredoka {
+  font-family: 'Fredoka One', cursive;
+  font-display: swap;
+}
+
+.font-poppins {
+  font-family: 'Poppins', sans-serif;
+  font-display: swap;
+}
+
+/* Duolingo-style Animations */
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-10px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes streak-flame {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+  }
+  25% {
+    transform: scale(1.1) rotate(2deg);
+  }
+  50% {
+    transform: scale(0.9) rotate(-1deg);
+  }
+  75% {
+    transform: scale(1.05) rotate(1deg);
+  }
+}
+
+@keyframes xp-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(88, 204, 2, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(88, 204, 2, 0.8);
+  }
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(-90deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes mascot-wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(15deg);
+  }
+  75% {
+    transform: rotate(-15deg);
+  }
+}
+
+@keyframes mascot-celebration {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-10px) scale(1.1);
+  }
+  50% {
+    transform: translateY(0) scale(1);
+  }
+  75% {
+    transform: translateY(-5px) scale(1.05);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Duolingo-style Animation Classes */
+.animate-bounce-in {
+  animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.animate-confetti {
+  animation: confetti-fall 3s linear infinite;
+}
+
+.animate-streak-flame {
+  animation: streak-flame 2s ease-in-out infinite;
+}
+
+.animate-xp-glow {
+  animation: xp-glow 2s ease-in-out infinite;
+}
+
+.animate-badge-pop {
+  animation: badge-pop 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.animate-mascot-wave {
+  animation: mascot-wave 1s ease-in-out infinite;
+}
+
+.animate-mascot-celebration {
+  animation: mascot-celebration 1.5s ease-in-out infinite;
+}
+
+/* Dynamic Gradient Background - Duolingo Style */
+.dynamic-gradient {
+  background: linear-gradient(-45deg, #58CC02, #1CB0F6, #FF9600, #FFD43B);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* 3D Button Effects */
+.btn-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: all 0.3s ease;
+}
+
+.btn-3d:hover {
+  transform: translateY(-2px) rotateX(5deg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.btn-3d:active {
+  transform: translateY(0) rotateX(0deg);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Glow Effects */
+.glow-effect {
+  box-shadow: 0 0 20px rgba(88, 204, 2, 0.5);
+  animation: xp-glow 3s ease-in-out infinite;
+}
+
+/* Shine Effect */
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s;
+}
+
+.shine-effect:hover::before {
+  left: 100%;
+}
+
+/* Performance Optimizations */
+.gpu-accelerated {
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Interactive Cursor */
+.cursor-glow {
+  cursor: none;
+}
+
+.cursor-glow * {
+  cursor: none !important;
+}
+
+.cursor-trail {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(88, 204, 2, 0.8) 0%, rgba(28, 176, 246, 0.6) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: screen;
+  animation: xp-glow 2s ease-in-out infinite;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

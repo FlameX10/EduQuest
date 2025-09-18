@@ -23,10 +23,10 @@ const CTASection = () => {
           className="text-center mt-16"
         >
           <div className="bg-white/10 backdrop-blur-sm rounded-gaming p-8 border border-white/20 max-w-2xl mx-auto">
-            <h3 className="text-2xl font-poppins font-bold text-white mb-4">
+            <h3 className="text-2xl font-poppins font-bold text-text-primary mb-4">
               Ready to Transform Learning?
             </h3>
-            <p className="text-white/90 mb-6">
+            <p className="text-text-primary mb-6">
               Join thousands of students and parents who have already discovered the joy of gamified education.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -36,20 +36,9 @@ const CTASection = () => {
                   size="lg"
                   iconName="Sparkles"
                   iconPosition="left"
-                  className="bg-white text-primary hover:bg-white/90 shadow-elevated"
+                  className="bg-white hover:bg-white/90 shadow-elevated"
                 >
                   Get Started Free
-                </Button>
-              </Link>
-              <Link to="/community-leaderboards-competition-arena">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  iconName="Trophy"
-                  iconPosition="left"
-                  className="border-white/30 text-white hover:bg-white/10 hover:border-white/50"
-                >
-                  View Leaderboards
                 </Button>
               </Link>
             </div>

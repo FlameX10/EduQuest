@@ -1,11 +1,10 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import Header from '../../components/ui/Header';
-import HeroSection from './components/HeroSection';
+import HeroSlider from './components/HeroSlider';
 import GradePortals from './components/GradePortals';
 import InteractiveDemoWidget from './components/InteractiveDemoWidget';
 import ValuePropositions from './components/ValuePropositions';
-import LiveStatsCounter from './components/LiveStatsCounter';
 import CTASection from './components/CTASection';
 
 const Homepage = () => {
@@ -25,12 +24,13 @@ const Homepage = () => {
       
       <Header />
       
+      {/* Hero Slider */}
+      <HeroSlider />
+      
       {/* Regular Sections */}
-      <HeroSection />
       <GradePortals />
       <InteractiveDemoWidget />
       <ValuePropositions />
-      <LiveStatsCounter />
       <CTASection />
       {/* Footer */}
       <footer className="bg-text-primary text-white py-12">

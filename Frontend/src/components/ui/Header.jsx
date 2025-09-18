@@ -13,7 +13,8 @@ const Header = () => {
   const { theme, toggleTheme, isLight } = useTheme();
   const { isAuthenticated, logout } = useAuth();
 
-  const primaryNavItems = [
+  // Navigation items for authenticated users
+  const authenticatedNavItems = [
     { 
       name: 'Dashboard', 
       path: '/student-dashboard-quest-command-center',
@@ -36,6 +37,25 @@ const Header = () => {
     }
   ];
 
+  // Navigation items for non-authenticated users
+  const publicNavItems = [
+    { 
+      name: 'Explore', 
+      path: '/grade-selection-gateway-learning-world-portal',
+      icon: 'Compass'
+    },
+    { 
+      name: 'Help', 
+      path: '#',
+      icon: 'HelpCircle'
+    },
+    { 
+      name: 'About', 
+      path: '#',
+      icon: 'Info'
+    }
+  ];
+
   const secondaryNavItems = [
     { 
       name: 'Grade Selection', 
@@ -43,6 +63,9 @@ const Header = () => {
       icon: 'GraduationCap'
     }
   ];
+
+  // Use different nav items based on authentication
+  const primaryNavItems = isAuthenticated ? authenticatedNavItems : publicNavItems;
 
   const isActiveRoute = (path) => {
     return location?.pathname === path;
@@ -157,17 +180,21 @@ const Header = () => {
             )}
           </button>
 
-          {/* Streak Counter */}
-          <div className="hidden md:flex items-center space-x-2 px-3 py-1 bg-achievement/10 rounded-full">
-            <Icon name="Flame" size={16} color="var(--color-achievement)" />
-            <span className="text-sm font-accent font-medium text-achievement-foreground">7</span>
-          </div>
+          {/* Streak Counter - Only for authenticated users */}
+          {isAuthenticated && (
+            <div className="hidden md:flex items-center space-x-2 px-3 py-1 bg-achievement/10 rounded-full">
+              <Icon name="Flame" size={16} color="var(--color-achievement)" />
+              <span className="text-sm font-accent font-medium text-achievement-foreground">7</span>
+            </div>
+          )}
 
-          {/* XP Counter */}
-          <div className="hidden md:flex items-center space-x-2 px-3 py-1 bg-primary/10 rounded-full">
-            <Icon name="Star" size={16} color="var(--color-primary)" />
-            <span className="text-sm font-accent font-medium text-primary">1,250 XP</span>
-          </div>
+          {/* XP Counter - Only for authenticated users */}
+          {isAuthenticated && (
+            <div className="hidden md:flex items-center space-x-2 px-3 py-1 bg-primary/10 rounded-full">
+              <Icon name="Star" size={16} color="var(--color-primary)" />
+              <span className="text-sm font-accent font-medium text-primary">1,250 XP</span>
+            </div>
+          )}
 
           {/* Auth Action */}
           {isAuthenticated ? (
@@ -232,36 +259,38 @@ const Header = () => {
                 ))}
               </div>
 
-              {/* Mobile Stats */}
-              <div className="flex items-center justify-center space-x-6 pt-4 border-t border-border">
-                {/* Mobile Dark Mode Toggle */}
-                <button
-                  onClick={toggleTheme}
-                  className="flex items-center justify-center w-8 h-8 rounded-full bg-surface border border-border hover:bg-muted transition-all duration-300"
-                  aria-label={`Switch to ${isLight ? 'dark' : 'light'} theme`}
-                >
-                  {isLight ? (
-                    <Moon 
-                      className="h-4 w-4 text-foreground transition-all duration-300" 
-                      strokeWidth={2}
-                    />
-                  ) : (
-                    <Sun 
-                      className="h-4 w-4 text-yellow-500 transition-all duration-300" 
-                      strokeWidth={2}
-                    />
-                  )}
-                </button>
-                
-                <div className="flex items-center space-x-2">
-                  <Icon name="Flame" size={18} color="var(--color-achievement)" />
-                  <span className="text-sm font-accent font-medium">7 Day Streak</span>
+              {/* Mobile Stats - Only for authenticated users */}
+              {isAuthenticated && (
+                <div className="flex items-center justify-center space-x-6 pt-4 border-t border-border">
+                  {/* Mobile Dark Mode Toggle */}
+                  <button
+                    onClick={toggleTheme}
+                    className="flex items-center justify-center w-8 h-8 rounded-full bg-surface border border-border hover:bg-muted transition-all duration-300"
+                    aria-label={`Switch to ${isLight ? 'dark' : 'light'} theme`}
+                  >
+                    {isLight ? (
+                      <Moon 
+                        className="h-4 w-4 text-foreground transition-all duration-300" 
+                        strokeWidth={2}
+                      />
+                    ) : (
+                      <Sun 
+                        className="h-4 w-4 text-yellow-500 transition-all duration-300" 
+                        strokeWidth={2}
+                      />
+                    )}
+                  </button>
+                  
+                  <div className="flex items-center space-x-2">
+                    <Icon name="Flame" size={18} color="var(--color-achievement)" />
+                    <span className="text-sm font-accent font-medium">7 Day Streak</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Icon name="Star" size={18} color="var(--color-primary)" />
+                    <span className="text-sm font-accent font-medium">1,250 XP</span>
+                  </div>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Icon name="Star" size={18} color="var(--color-primary)" />
-                  <span className="text-sm font-accent font-medium">1,250 XP</span>
-                </div>
-              </div>
+              )}
             </nav>
           </div>
         </>

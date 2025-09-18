@@ -7,7 +7,7 @@ import Header from '../../components/ui/Header';
 import LeaderboardCard from './components/LeaderboardCard';
 import CategoryTabs from './components/CategoryTabs';
 import FilterControls from './components/FilterControls';
-import CollaborativeChallenges from './components/CollaborativeChallenges';
+ 
 import AchievementShowcase from './components/AchievementShowcase';
 import StatsOverview from './components/StatsOverview';
 
@@ -116,43 +116,7 @@ const CommunityLeaderboards = () => {
   ];
 
   // Mock collaborative challenges
-  const collaborativeChallenges = [
-    {
-      id: 'challenge1',
-      title: 'Math Marathon',
-      subject: 'Mathematics',
-      description: 'Solve 1000 math problems as a team to unlock exclusive badges and XP bonuses for all members.',
-      icon: 'Calculator',
-      reward: 5000,
-      progress: 75,
-      endDate: '2025-01-20T23:59:59',
-      teamMembers: [
-        { id: 'tm1', name: 'Alex', avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=50&h=50&fit=crop&crop=face' },
-        { id: 'tm2', name: 'Emma', avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=50&h=50&fit=crop&crop=face' },
-        { id: 'tm3', name: 'Marcus', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face' }
-      ],
-      maxMembers: 5,
-      teamsCount: 24,
-      isJoined: true
-    },
-    {
-      id: 'challenge2',
-      title: 'Science Quest',
-      subject: 'Science',
-      description: 'Complete interactive science experiments and quizzes to advance through different scientific eras.',
-      icon: 'Microscope',
-      reward: 3500,
-      progress: 45,
-      endDate: '2025-01-25T23:59:59',
-      teamMembers: [
-        { id: 'tm4', name: 'Sophia', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face' },
-        { id: 'tm5', name: 'James', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face' }
-      ],
-      maxMembers: 4,
-      teamsCount: 18,
-      isJoined: false
-    }
-  ];
+  
 
   // Mock recent achievements
   const recentAchievements = [
@@ -218,13 +182,7 @@ const CommunityLeaderboards = () => {
     console.log('Viewing profile for user:', userId);
   };
 
-  const handleJoinChallenge = (challengeId) => {
-    console.log('Joining challenge:', challengeId);
-  };
-
-  const handleCreateTeam = () => {
-    console.log('Creating new team');
-  };
+  
 
   const sendEncouragement = () => {
     console.log('Sending encouragement to user:', selectedUser);
@@ -343,18 +301,7 @@ const CommunityLeaderboards = () => {
                   </div>
                 </motion.div>
 
-                {/* Collaborative Challenges */}
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.6 }}
-                >
-                  <CollaborativeChallenges
-                    challenges={collaborativeChallenges}
-                    onJoinChallenge={handleJoinChallenge}
-                    onCreateTeam={handleCreateTeam}
-                  />
-                </motion.div>
+                
               </div>
 
               {/* Right Column - Achievements & Activity */}
@@ -371,41 +318,7 @@ const CommunityLeaderboards = () => {
                   />
                 </motion.div>
 
-                {/* Quick Actions */}
-                <motion.div
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.8 }}
-                  className="bg-surface border border-border rounded-gaming p-6"
-                >
-                  <h3 className="text-lg font-semibold text-text-primary mb-4">Quick Actions</h3>
-                  <div className="space-y-3">
-                    <Button
-                      variant="outline"
-                      fullWidth
-                      iconName="UserPlus"
-                      iconPosition="left"
-                    >
-                      Find Study Partners
-                    </Button>
-                    <Button
-                      variant="outline"
-                      fullWidth
-                      iconName="MessageCircle"
-                      iconPosition="left"
-                    >
-                      Join Study Groups
-                    </Button>
-                    <Button
-                      variant="outline"
-                      fullWidth
-                      iconName="Target"
-                      iconPosition="left"
-                    >
-                      Set New Goals
-                    </Button>
-                  </div>
-                </motion.div>
+                
 
                 {/* Motivational Quote */}
                 <motion.div

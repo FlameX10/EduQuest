@@ -5,7 +5,6 @@ import HeroSection from './components/HeroSection';
 import GradePortals from './components/GradePortals';
 import InteractiveDemoWidget from './components/InteractiveDemoWidget';
 import ValuePropositions from './components/ValuePropositions';
-import StudentTestimonials from './components/StudentTestimonials';
 import LiveStatsCounter from './components/LiveStatsCounter';
 import CTASection from './components/CTASection';
 
@@ -31,7 +30,6 @@ const Homepage = () => {
       <GradePortals />
       <InteractiveDemoWidget />
       <ValuePropositions />
-      <StudentTestimonials />
       <LiveStatsCounter />
       <CTASection />
       {/* Footer */}

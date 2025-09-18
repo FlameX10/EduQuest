@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import { Sun, Moon } from 'lucide-react';
 import Icon from '../AppIcon';
 import Button from './Button';
@@ -10,6 +11,7 @@ const Header = () => {
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
   const location = useLocation();
   const { theme, toggleTheme, isLight } = useTheme();
+  const { isAuthenticated, logout } = useAuth();
 
   const primaryNavItems = [
     { 
@@ -167,13 +169,14 @@ const Header = () => {
             <span className="text-sm font-accent font-medium text-primary">1,250 XP</span>
           </div>
 
-          {/* Profile */}
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-secondary to-accent rounded-full flex items-center justify-center">
-              <Icon name="User" size={16} color="white" />
-            </div>
-            <span className="hidden sm:block text-sm font-medium text-text-primary">Alex</span>
-          </div>
+          {/* Auth Action */}
+          {isAuthenticated ? (
+            <Button variant="outline" size="sm" onClick={logout} iconName="LogOut">Logout</Button>
+          ) : (
+            <Link to="/login">
+              <Button variant="default" size="sm" iconName="LogIn">Login</Button>
+            </Link>
+          )}
 
           {/* Mobile Menu Toggle */}
           <Button

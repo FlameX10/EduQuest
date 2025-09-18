@@ -252,42 +252,7 @@ const InteractiveLessonPlayer = () => {
                   isCorrect={isCorrect}
                 />
 
-                {/* Performance Summary */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="bg-surface border border-border rounded-gaming p-6 shadow-soft"
-                >
-                  <h3 className="text-lg font-poppins font-semibold text-text-primary mb-4">
-                    Your Progress Today
-                  </h3>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="text-center p-4 bg-primary/5 rounded-gaming">
-                      <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center mx-auto mb-2">
-                        <Icon name="Clock" size={20} color="white" />
-                      </div>
-                      <div className="text-2xl font-accent font-bold text-primary">{lessonStats?.timeSpent}</div>
-                      <div className="text-sm text-text-secondary">Minutes Learned</div>
-                    </div>
-                    
-                    <div className="text-center p-4 bg-success/5 rounded-gaming">
-                      <div className="w-12 h-12 bg-success rounded-full flex items-center justify-center mx-auto mb-2">
-                        <Icon name="CheckCircle2" size={20} color="white" />
-                      </div>
-                      <div className="text-2xl font-accent font-bold text-success">{lessonStats?.problemsSolved}</div>
-                      <div className="text-sm text-text-secondary">Problems Solved</div>
-                    </div>
-                    
-                    <div className="text-center p-4 bg-achievement/5 rounded-gaming">
-                      <div className="w-12 h-12 bg-achievement rounded-full flex items-center justify-center mx-auto mb-2">
-                        <Icon name="Target" size={20} color="var(--color-achievement-foreground)" />
-                      </div>
-                      <div className="text-2xl font-accent font-bold text-achievement">{lessonStats?.accuracy}%</div>
-                      <div className="text-sm text-text-secondary">Accuracy Rate</div>
-                    </div>
-                  </div>
-                </motion.div>
+                
               </div>
             )}
           </div>
@@ -303,60 +268,9 @@ const InteractiveLessonPlayer = () => {
               upcomingSections={lessonData?.upcomingSections}
             />
 
-            {/* Quick Actions */}
-            <div className="bg-surface border border-border rounded-gaming p-4 shadow-soft">
-              <h4 className="font-medium text-text-primary mb-4">Quick Actions</h4>
-              <div className="space-y-2">
-                <Button
-                  variant="outline"
-                  fullWidth
-                  iconName="Users"
-                  onClick={() => setShowCollaboration(true)}
-                >
-                  Study with Friends
-                </Button>
-                
-                <Button
-                  variant="outline"
-                  fullWidth
-                  iconName="BookmarkPlus"
-                >
-                  Save for Later
-                </Button>
-                
-                <Button
-                  variant="outline"
-                  fullWidth
-                  iconName="Download"
-                >
-                  Download Notes
-                </Button>
-              </div>
-            </div>
+            
 
-            {/* Accessibility Features */}
-            <div className="bg-surface border border-border rounded-gaming p-4 shadow-soft">
-              <h4 className="font-medium text-text-primary mb-4">Accessibility</h4>
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-text-secondary">Text Size</span>
-                  <div className="flex space-x-1">
-                    <Button variant="ghost" size="sm">A</Button>
-                    <Button variant="ghost" size="sm" className="text-lg">A</Button>
-                  </div>
-                </div>
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-text-secondary">High Contrast</span>
-                  <Button variant="ghost" size="sm" iconName="Contrast" />
-                </div>
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-text-secondary">Screen Reader</span>
-                  <Button variant="ghost" size="sm" iconName="Volume2" />
-                </div>
-              </div>
-            </div>
+            
           </div>
         </div>
       </div>

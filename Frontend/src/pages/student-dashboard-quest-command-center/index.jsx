@@ -8,7 +8,6 @@ import ActiveQuests from './components/ActiveQuests';
 import AchievementShowcase from './components/AchievementShowcase';
 import WeeklyChallenges from './components/WeeklyChallenges';
 import MascotSidebar from './components/MascotSidebar';
-import FriendActivity from './components/FriendActivity';
 import Icon from '../../components/AppIcon';
 import Button from '../../components/ui/Button';
 
@@ -263,59 +262,7 @@ const StudentDashboard = () => {
     }
   ];
 
-  const friendActivities = [
-    {
-      id: 1,
-      friendName: "Sarah Johnson",
-      friendAvatar: "https://randomuser.me/api/portraits/women/32.jpg",
-      type: "achievement",
-      description: "earned the \'Science Genius\' badge!",
-      timestamp: new Date(Date.now() - 300000),
-      details: {
-        subject: "Chemistry",
-        xp: 200
-      },
-      likes: 12
-    },
-    {
-      id: 2,
-      friendName: "Mike Rodriguez",
-      friendAvatar: "https://randomuser.me/api/portraits/men/45.jpg",
-      type: "level_up",
-      description: "leveled up in Mathematics!",
-      timestamp: new Date(Date.now() - 900000),
-      details: {
-        level: 15,
-        xp: 150
-      },
-      likes: 8
-    },
-    {
-      id: 3,
-      friendName: "Emma Wilson",
-      friendAvatar: "https://randomuser.me/api/portraits/women/68.jpg",
-      type: "streak",
-      description: "reached a 14-day streak!",
-      timestamp: new Date(Date.now() - 1800000),
-      details: {
-        xp: 100
-      },
-      likes: 15
-    },
-    {
-      id: 4,
-      friendName: "David Kim",
-      friendAvatar: "https://randomuser.me/api/portraits/men/22.jpg",
-      type: "quiz_complete",
-      description: "aced the Physics quiz with 98%!",
-      timestamp: new Date(Date.now() - 3600000),
-      details: {
-        subject: "Physics",
-        xp: 120
-      },
-      likes: 6
-    }
-  ];
+  
 
   return (
     <div className="min-h-screen bg-background">
@@ -376,16 +323,7 @@ const StudentDashboard = () => {
                 </motion.div>
               </div>
 
-              {/* Friend Activity - Mobile */}
-              <div className="lg:hidden">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5, duration: 0.6 }}
-                >
-                  <FriendActivity activities={friendActivities} />
-                </motion.div>
-              </div>
+              
             </div>
 
             {/* Right Sidebar */}
@@ -402,16 +340,7 @@ const StudentDashboard = () => {
                 />
               </motion.div>
 
-              {/* Friend Activity - Desktop */}
-              <div className="hidden lg:block">
-                <motion.div
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.4, duration: 0.6 }}
-                >
-                  <FriendActivity activities={friendActivities} />
-                </motion.div>
-              </div>
+              
             </div>
           </div>
 

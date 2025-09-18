@@ -11,7 +11,7 @@ import WelcomeHero from './components/WelcomeHero';
 import GradeCard from './components/GradeCard';
 import PreviewModal from './components/PreviewModal';
 import PlacementTest from './components/PlacementTest';
-import SuccessStories from './components/SuccessStories';
+ 
 
 const GradeSelectionGateway = () => {
   const navigate = useNavigate();
@@ -181,41 +181,11 @@ const GradeSelectionGateway = () => {
               </motion.div>
             )}
 
-            {/* Help Section */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-center mt-12"
-            >
-              <h3 className="text-lg font-semibold text-gray-800 mb-4">Need Help Choosing?</h3>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Button
-                  variant="outline"
-                  onClick={handleStartPlacement}
-                  iconName="Brain"
-                  iconPosition="left"
-                >
-                  Take Smart Assessment
-                </Button>
-                <Button
-                  variant="ghost"
-                  iconName="MessageCircle"
-                  iconPosition="left"
-                >
-                  Chat with Counselor
-                </Button>
-              </div>
-              <p className="text-sm text-gray-500 mt-4">
-                Our smart assessment takes just 5 minutes and provides personalized grade recommendations based on your current knowledge level.
-              </p>
-            </motion.div>
+            
           </div>
         </section>
 
-        {/* Success Stories Section */}
-        <SuccessStories />
+        
 
         {/* Footer CTA */}
         <section className="py-16 bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10">

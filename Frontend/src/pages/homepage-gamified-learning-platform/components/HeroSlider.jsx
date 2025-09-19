@@ -70,7 +70,7 @@ const HeroSlider = () => {
   };
 
   return (
-    <section className="relative h-screen overflow-hidden pt-36">
+    <section className="relative h-screen overflow-hidden">
       {/* Background Images */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -92,7 +92,7 @@ const HeroSlider = () => {
       </AnimatePresence>
 
       {/* Content */}
-      <div className="relative z-10 h-full flex items-center">
+      <div className="relative z-10 h-full flex items-center pt-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl">
             <AnimatePresence mode="wait">
